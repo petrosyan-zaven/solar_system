@@ -1,0 +1,34 @@
+* {
+    margin: 0; padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-size: 22;
+}
+
+
+
+
+.buttons {
+  position: absolute;
+  z-index: 2;
+  left: 90%;
+  top: 5%;
+
+}
+
+.buttons button {
+  margin: 10px;
+  width: 150px;
+  height: 50px;
+  align-items: center;
+  opacity: .8;
+  background: rgb(97, 97, 239);
+  border-radius: 7px;
+  font-size: 22px;
+}
+
+.buttons button:hover {
+  cursor: pointer;
+}
+
+
