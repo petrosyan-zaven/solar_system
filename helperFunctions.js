@@ -7,5 +7,5 @@ showOrbitBtn.addEventListener("click", () => {
 const showStarsBtn = document.getElementById("showStarsBtn");
 showStarsBtn.addEventListener("click", () => {
   isAnimate = !isAnimate;
-  showStarsBtn.innerText = isShowOrbit ? "Hide stars":  "Show starts" ;
+  showStarsBtn.innerText = isAnimate ? "Show stars":  "Hide starts" ;
 });

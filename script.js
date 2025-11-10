@@ -32,8 +32,8 @@ for (let i = 0; i < 120; i++) {
 
 
 for (let i = 0; i < 30; i++) {
-  const rX = getRandomInt(450, 500);
-  const rY = getRandomInt(270, 320);
+  const rX = getRandomInt(470, 560);
+  const rY = getRandomInt(340, 400);
   const speed = Math.random() * 0.03 + 0.01;
   const size = getRandomInt(10, 40);
   const direction = Math.random() > 0.5 ? "left" : "right";
@@ -45,12 +45,12 @@ const planetsArr = [
   new Planet({
     name: "Mercury",
     emoji: "🔴",
-    size: 30,
-    centerX: sX - 20,
-    centerY: sY + 20,
-    radiusX: 140,
-    radiusY: 100,
-    speed: 0.03,
+    size: 15,
+    centerX: sX - 7.5,
+    centerY: sY + 7.5,
+    radiusX: 170,
+    radiusY: 130,
+    speed: 0.06,
     direction: "right",
     initialAngle: 0.5,
   }),
@@ -58,34 +58,39 @@ const planetsArr = [
   new Planet({
     name: "Venus",
     emoji: "🌑",
-    centerX: sX - 20,
-    centerY: sY + 20,
-    radiusX: 180,
-    radiusY: 130,
-    speed: 0.03,
+    size: 35,
+    centerX: sX - 17.5,
+    centerY: sY + 17.5,
+    radiusX: 220,
+    radiusY: 170,
+    speed: 0.04,
     direction: "right",
+    initialAngle: 0.2,
   }),
 
   new Planet({
     name: "Earth",
     emoji: "🌎",
+    size: 40,
     centerX: sX - 20,
     centerY: sY + 20,
-    radiusX: 300,
-    radiusY: 200,
+    radiusX: 340,
+    radiusY: 240,
     speed: 0.03,
     direction: "left",
     hasMoon: true,
+    initialAngle: 0,
   }),
 
   new Planet({
     name: "Mars",
     emoji: "🔘",
-    centerX: sX - 20,
-    centerY: sY + 20,
-    radiusX: 400,
-    radiusY: 270,
-    speed: 0.03,
+    size: 20,
+    centerX: sX - 10,
+    centerY: sY + 10,
+    radiusX: 460,
+    radiusY: 330,
+    speed: 0.02,
     direction: "right",
     initialAngle: 0.2,
   }),
@@ -93,12 +98,14 @@ const planetsArr = [
   new Planet({
     name: "Jupiter",
     emoji: "🪐",
-    centerX: sX - 20,
-    centerY: sY + 20,
-    radiusX: 480,
-    radiusY: 320,
-    speed: 0.03,
+    size: 80,
+    centerX: sX - 40,
+    centerY: sY + 40,
+    radiusX: 550,
+    radiusY: 390,
+    speed: 0.009,
     direction: "right",
+    initialAngle: 0.6,
   }),
 ];
 
@@ -106,25 +113,27 @@ setInterval(() => {
   erase();
 
   goTo(sX - 50, sY + 50);
-  text("☀️", 70);
+  text("☀️", 90);
 
   if (isShowOrbit) {
     goTo(sX, sY);
     width(0.2);
     color("gray");
-    drawEllipse(140, 100);
-    drawEllipse(180, 130);
-    drawEllipse(300, 200);
-    drawEllipse(400, 270);
-    drawEllipse(480, 320);
+    drawEllipse(170, 130);
+    drawEllipse(220, 170);
+    drawEllipse(340, 240);
+    drawEllipse(460, 330);
+    drawEllipse(550, 390);
 
     asteroidArr.forEach((ast) => ast.animate());
   }
 
   if (isAnimate) {   
     planetsArr.forEach((planet) => planet.animate());
-  } else {
-     console.log(planetsArr);
+  }
+   else {
+    console.log(planetsArr);
+    
      planetsArr.forEach((planet) => {
      const x = planet.centerX + planet.radiusX * Math.cos(planet.initialAngle);
      const y = planet.centerY + planet.radiusY * Math.sin(planet.initialAngle);
