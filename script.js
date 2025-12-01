@@ -1,8 +1,3 @@
-/**
- * Main script file for the Solar System animation.
- * Handles canvas initialization, entity creation (stars, asteroids, planets),
- * and the main animation loop.
- */
 let isShowOrbit = false;
 const asteroidArr = [];
 const starsArr = [];
@@ -33,6 +28,8 @@ const planetsParams = {
   marsRadiusY: mainParams.maxOrbitY * 0.82,
   jupiterRadiusX: mainParams.maxOrbitX,
   jupiterRadiusY: mainParams.maxOrbitY,
+  moonRadiusX: mainParams.maxOrbitX * 0.04,
+  moonRadiusY: mainParams.maxOrbitY * 0.1,
 }
 
 
@@ -154,12 +151,14 @@ setInterval(() => {
   else {
 
     planetsArr.forEach((planet) => {
-      const x = planet.centerX + planet.radiusX * Math.cos(planet.initialAngle);
-      const y = planet.centerY + planet.radiusY * Math.sin(planet.initialAngle);
+      const x = planet.centerX + planet.radiusX * Math.cos(planet.currentAngle);
+      const y = planet.centerY + planet.radiusY * Math.sin(planet.currentAngle);
       planet.draw(x, y);
     })
     starsArr.forEach((star) => star.draw())
   }
 
-}, 16);
 
+}, 64);
+
+console.log(planetsArr);

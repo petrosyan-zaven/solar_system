@@ -17,12 +17,7 @@ labelBtn.addEventListener("click", () => {
   isAnimate = !isAnimate;
   labelBtn.innerText = isAnimate ? "Show stars and stop animate planets" : "hide starts and animate planets"});
  
-/**
- * Generates a random integer between min and max (inclusive).
- * @param {number} min - The minimum value.
- * @param {number} max - The maximum value.
- * @returns {number} A random integer between min and max.
- */
+
 function getRandomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }

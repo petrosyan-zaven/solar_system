@@ -1,7 +1,4 @@
-/**
- * Represents an asteroid in the solar system.
- * Handles drawing and animating the asteroid along its orbit.
- */
+
 class Asteroid {
   /**
    * Creates a new Asteroid instance.
@@ -15,7 +12,6 @@ class Asteroid {
   constructor(opt) {
     this.speed = opt.speed;
     this.size = opt.size;
-    // this.direction = opt.direction
     this.startAngle = getRandomInt(0, 7);
     this.rotator = createRotator(
       mainParams.sunX,

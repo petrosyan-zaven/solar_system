@@ -1,7 +1,3 @@
-/**
- * Represents a background star.
- * Handles drawing the star at a fixed position.
- */
 class Star {
   constructor(x, y, size) {
     this.x = x;
